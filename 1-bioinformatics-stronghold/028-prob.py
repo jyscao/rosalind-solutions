@@ -1,4 +1,4 @@
-def get_prob(nc, gcp):
+def get_log_prob(nc, gcp):
     from math import log10
 
     p_at, p_gc = (1-gcp)/2, gcp/2
@@ -10,11 +10,12 @@ def get_prob(nc, gcp):
 if __name__ == "__main__":
     from collections import Counter
 
-    # change the inputs below to the given values
-    s = "CGATAGGCACCGAAGCAAAACACCTCTTAATCCGTGCACATATGTTAAGCATCATGCTTGAAGACCTCCAAAATCTTCCAAGTTCCCGTGGGATTCTGG"
-    nc = Counter(s)
+    s, gc_ps = "ACGATACAA", [0.129,0.287,0.423,0.476,0.641,0.742,0.783]
+    example_output = [-5.737,-5.217,-5.263,-5.360,-5.958,-6.628,-7.009]
 
-    gc_ps = [0.081, 0.148, 0.164, 0.215, 0.314, 0.337, 0.411, 0.425, 0.497, 0.550, 0.613, 0.670, 0.724, 0.788, 0.833, 0.888, 0.945]
-    for gcp in gc_ps:
-        print(round(get_prob(nc, gcp), 4), end=" ")
+    nc = Counter(s)
+    for i, gcp in enumerate(gc_ps):
+        log_prob = get_log_prob(nc, gcp)
+        assert abs(log_prob - example_output[i]) < 0.001
+        print(round(log_prob, 4), end=" ")
     print()

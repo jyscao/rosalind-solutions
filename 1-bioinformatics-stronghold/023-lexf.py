@@ -13,8 +13,10 @@ def get_kmers(n):
 
 
 if __name__ == "__main__":
-    # change the inputs below to the given value
-    alphabet, n = "A B C D E F G".split(" "), 3
+    alphabet, n = "A C G T".split(" "), 2
+
     kmers = get_kmers(n)
+    assert kmers == ["AA","AC","AG","AT","CA","CC","CG","CT","GA","GC","GG","GT","TA","TC","TG","TT"]
+
     for km in kmers:
         print(km)

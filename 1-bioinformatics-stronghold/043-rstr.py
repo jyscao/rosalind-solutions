@@ -10,7 +10,10 @@ def get_prob_promoter(gcp, s):
 
 
 if __name__ == "__main__":
-    N, gcp, s = 81386, 0.540913, "AAAGCCCGAG"   # change these inputs to the given values
+    N, gcp, s = 90000, 0.6, "ATAGCCGA"
+
     p_not_promoter_single = 1 - get_prob_promoter(gcp, s)
     p_at_least_1_random_is_promoter = 1 - p_not_promoter_single ** N
-    print(round(p_at_least_1_random_is_promoter, 5))
+    assert abs(p_at_least_1_random_is_promoter - 0.689) < 0.001
+
+    print(p_at_least_1_random_is_promoter)

@@ -6,5 +6,9 @@ def get_num_rabbits(n, k):
 
 
 if __name__ == "__main__":
-    n, k = 33, 4     # change these inputs to the given values
-    print(get_num_rabbits(n, k))
+    n, k = 5, 3
+
+    n_rab = get_num_rabbits(n, k)
+    assert n_rab == 19
+
+    print(n_rab)

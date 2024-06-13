@@ -9,7 +9,8 @@ def get_fasta_segs(data):
     segments, seg_id, curr_seg = {}, None, ""
     for line in data.strip().split("\n") + [">"]:
         if line.startswith(">"):
-            if seg_id: segments[seg_id] = curr_seg
+            if seg_id:
+                segments[seg_id] = curr_seg
             seg_id, curr_seg = line[1:], ""
         else:
             curr_seg += line
@@ -27,23 +28,19 @@ def get_n_glycosylation_motif_locs(prot_s):
 
 
 if __name__ == "__main__":
-    # change the input data below to the given value
     data = """
-Q9LHF1
-P00743_FA10_BOVIN
-P00744_PRTZ_BOVIN
-P02725_GLP_PIG
-P22457_FA7_BOVIN
-P11279_LMP1_HUMAN
-Q1LI56
-Q28409
-A4TEW1
-P01047_KNL2_BOVIN
-P81448_EMBP_CRIGR
-P01215_GLHA_HUMAN
-Q82ZQ1
-P05155_IC1_HUMAN
+A2Z669
+B5ZC00
+P07204_TRBM_HUMAN
+P20840_SAG1_YEAST
     """
+
+    example_output = {
+        "A2Z669": [],
+        "B5ZC00": [85,118,142,306,395],
+        "P07204_TRBM_HUMAN": [47,115,116,382,409],
+        "P20840_SAG1_YEAST": [79,109,135,248,306,348,364,402,485,501,614]
+    }
 
     for pid_raw in data.strip().split("\n"):
         fasta_data = fetch_fasta_data(pid_raw.split("_")[0])
@@ -52,3 +49,5 @@ P05155_IC1_HUMAN
         if locs := get_n_glycosylation_motif_locs(prot_s):
             print(pid_raw)
             print(" ".join(str(p) for p in locs))
+
+        assert locs == example_output[pid_raw]

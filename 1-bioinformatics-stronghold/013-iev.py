@@ -11,6 +11,9 @@ def get_n_dominant(mating_pairs):
 
 
 if __name__ == "__main__":
-    # change the inputs below to the given values
-    mating_pairs = [17352, 17633, 17170, 19679, 19751, 18250]
-    print(get_n_dominant(mating_pairs))
+    mating_pairs = [1, 0, 0, 1, 0, 1]
+
+    n_dominant = get_n_dominant(mating_pairs)
+    assert n_dominant == 3.5
+
+    print(n_dominant)

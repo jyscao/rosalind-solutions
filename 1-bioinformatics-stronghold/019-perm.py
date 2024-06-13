@@ -5,8 +5,8 @@ from functools import cache
 #       overlap significantly, caching doesn't remove the main bottleneck
 @cache
 def build_perms(nums):
-    if len(nums) == 1:
-        return [nums]
+    if len(nums) == 0:
+        return [()]
 
     perms = []
     for i, x in enumerate(nums):
@@ -16,9 +16,11 @@ def build_perms(nums):
 
 
 if __name__ == "__main__":
-    # change the input below to the given value
-    n = 7
+    n = 3
+
     permutations = build_perms(tuple(range(1, n + 1)))
+    assert len(permutations) == 6 and permutations == [(1,2,3),(1,3,2),(2,1,3),(2,3,1),(3,1,2),(3,2,1)]
+
     print(len(permutations))
     for perm in permutations:
         print(" ".join(str(x) for x in perm))

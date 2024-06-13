@@ -8,5 +8,9 @@ def get_num_rabbits(n, m):
 
 
 if __name__ == "__main__":
-    n, m = 81, 18       # change these inputs to the given values
-    print(get_num_rabbits(n, m))
+    n, m = 6, 3
+
+    n_rab = get_num_rabbits(n, m)
+    assert n_rab == 4
+
+    print(n_rab)
