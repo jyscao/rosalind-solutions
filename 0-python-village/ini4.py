@@ -3,5 +3,5 @@ def get_sum_of_odds(a, b):
 
 
 if __name__ == "__main__":
-    a, b = 4733, 8747    # change these inputs to the given values
+    a, b = 100, 200
     print(get_sum_of_odds(a, b))

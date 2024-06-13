@@ -3,5 +3,5 @@ def calc_hyp(a, b):
 
 
 if __name__ == "__main__":
-    a, b = 880, 865     # change these inputs to the given values
+    a, b = 3, 5
     print(calc_hyp(a, b))
