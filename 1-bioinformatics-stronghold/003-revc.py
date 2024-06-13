@@ -1,11 +1,4 @@
-def get_reverse_complement(s):
-    complements = {
-        "A": "T",
-        "C": "G",
-        "G": "C",
-        "T": "A",
-    }
-    return "".join(complements[c] for c in s[::-1])
+from utils import get_reverse_complement
 
 
 if __name__ == "__main__":

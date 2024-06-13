@@ -1,13 +1,4 @@
-def get_fasta_segs(data):
-    segments, seg_id, curr_seg = {}, None, ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if seg_id:
-                segments[seg_id] = curr_seg
-            seg_id, curr_seg = line[1:], ""
-        else:
-            curr_seg += line
-    return segments
+from utils import parse_fasta
 
 
 # NOTE: this is adapted from the expand-around center O(n^2) algorithm described here - https://en.wikipedia.org/wiki/Longest_palindromic_substring#Slower_algorithm
@@ -51,7 +42,7 @@ if __name__ == "__main__":
 TCAATGCATGCGGGTCTATATGCAT
     """
 
-    dna, *_ = get_fasta_segs(data).values()
+    dna = parse_fasta(data, single_str=True)
     rev_palin_locs = get_rev_palindrome_locs(dna)
     assert rev_palin_locs == [(4,6),(5,4),(6,6),(7,4),(17,4),(18,4),(20,6),(21,4)]
 

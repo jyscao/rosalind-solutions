@@ -1,20 +1,11 @@
+from utils import parse_fasta
+
+
 def fetch_fasta_data(uniprot_id):
     import requests
     url = f"https://rest.uniprot.org/uniprotkb/{uniprot_id}.fasta"
     r = requests.get(url)
     return r.text
-
-
-def get_fasta_segs(data):
-    segments, seg_id, curr_seg = {}, None, ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if seg_id:
-                segments[seg_id] = curr_seg
-            seg_id, curr_seg = line[1:], ""
-        else:
-            curr_seg += line
-    return segments
 
 
 def get_n_glycosylation_motif_locs(prot_s):
@@ -44,7 +35,7 @@ P20840_SAG1_YEAST
 
     for pid_raw in data.strip().split("\n"):
         fasta_data = fetch_fasta_data(pid_raw.split("_")[0])
-        prot_s, *_ = get_fasta_segs(fasta_data).values()
+        prot_s = parse_fasta(fasta_data, single_str=True)
 
         if locs := get_n_glycosylation_motif_locs(prot_s):
             print(pid_raw)

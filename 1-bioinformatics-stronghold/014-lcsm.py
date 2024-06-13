@@ -1,13 +1,4 @@
-def get_fasta_segs(data):
-    segments, seg_id, curr_seg = {}, None, ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if seg_id:
-                segments[seg_id] = curr_seg
-            seg_id, curr_seg = line[1:], ""
-        else:
-            curr_seg += line
-    return segments
+from utils import parse_fasta
 
 
 def get_longest_common_motif(segs_len_sorted):
@@ -35,7 +26,7 @@ TAGACCA
 ATACA
     """
 
-    segs_len_sorted = sorted(get_fasta_segs(data).values(), key=len)
+    segs_len_sorted = sorted(parse_fasta(data), key=len)
     longest_common_motif = get_longest_common_motif(segs_len_sorted)
     assert longest_common_motif in {"TA", "AC", "CA"}
 

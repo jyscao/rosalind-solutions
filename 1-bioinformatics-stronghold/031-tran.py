@@ -1,13 +1,4 @@
-def get_fasta_segs(data):
-    segments, seg_id, curr_seg = {}, None, ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if seg_id:
-                segments[seg_id] = curr_seg
-            seg_id, curr_seg = line[1:], ""
-        else:
-            curr_seg += line
-    return segments
+from utils import parse_fasta
 
 
 def calc_ts_tv_ratio(s, t):
@@ -33,7 +24,7 @@ TTATCTGACAAAGAAAGCCGTCAACGGCTGGATAATTTCGCGATCGTGCTGGTTACTGGC
 GGTACGAGTGTTCCTTTGGGT
     """
 
-    s, t = get_fasta_segs(data).values()
+    s, t = parse_fasta(data)
     ts_tv_ratio = calc_ts_tv_ratio(s, t)
     assert abs(ts_tv_ratio - 1.21428571429) < 0.001
 

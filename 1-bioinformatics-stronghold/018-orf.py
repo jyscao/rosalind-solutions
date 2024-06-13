@@ -1,13 +1,5 @@
-def get_fasta_segs(data):
-    segments, seg_id, curr_seg = {}, None, ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if seg_id:
-                segments[seg_id] = curr_seg
-            seg_id, curr_seg = line[1:], ""
-        else:
-            curr_seg += line
-    return segments
+from utils import parse_fasta
+from utils import transcribe_dna, translate_rna, get_reverse_complement
 
 
 def _get_start_stop_locs(rna):
@@ -20,23 +12,6 @@ def _get_start_stop_locs(rna):
     return starts, stops
 
 
-def _get_prot_from_rna(s):
-    codon_table = {
-        "UUU": "F", "CUU": "L", "AUU": "I", "GUU": "V", "UUC": "F", "CUC": "L", "AUC": "I", "GUC": "V", "UUA": "L", "CUA": "L", "AUA": "I", "GUA": "V", "UUG": "L", "CUG": "L", "AUG": "M", "GUG": "V",
-        "UCU": "S", "CCU": "P", "ACU": "T", "GCU": "A", "UCC": "S", "CCC": "P", "ACC": "T", "GCC": "A", "UCA": "S", "CCA": "P", "ACA": "T", "GCA": "A", "UCG": "S", "CCG": "P", "ACG": "T", "GCG": "A",
-        "UAU": "Y", "CAU": "H", "AAU": "N", "GAU": "D", "UAC": "Y", "CAC": "H", "AAC": "N", "GAC": "D", "UAA": "Stop", "CAA": "Q", "AAA": "K", "GAA": "E", "UAG": "Stop", "CAG": "Q", "AAG": "K", "GAG": "E",
-        "UGU": "C", "CGU": "R", "AGU": "S", "GGU": "G", "UGC": "C", "CGC": "R", "AGC": "S", "GGC": "G", "UGA": "Stop", "CGA": "R", "AGA": "R", "GGA": "G", "UGG": "W", "CGG": "R", "AGG": "R", "GGG": "G", 
-    }
-
-    prot = ""
-    for i in range(0, len(s), 3):
-        aa = codon_table[s[i: i+3]]
-        if aa == "Stop": break
-        prot += aa
-
-    return prot
-
-
 def get_proteins(rna):
     from itertools import product
 
@@ -44,20 +19,11 @@ def get_proteins(rna):
 
     proteins = set()
     for a, b in product(starts, stops):
-        if (b - a) % 3 != 0 or a > b: continue
-        proteins.add(_get_prot_from_rna(rna[a:b]))
+        if (b - a) % 3 != 0 or a > b:
+            continue
+        proteins.add(translate_rna(rna[a:b]))
 
     return proteins
-
-
-def get_reverse_complement_rna(dna):
-    complements = {
-        "A": "U",
-        "C": "G",
-        "G": "C",
-        "T": "A",
-    }
-    return "".join(complements[c] for c in dna[::-1])
 
 
 if __name__ == "__main__":
@@ -66,9 +32,10 @@ if __name__ == "__main__":
 AGCCATGTAGCTAACTCAGGTTACATGGGGATGACCCCGCGACTTGGATTAGAGTCTCTTTTGGAATAAGCCTGAATGATCCGAGTAGCATCTCAG
     """
 
-    _, dna = get_fasta_segs(data).popitem()
-    rna = "".join("U" if c == "T" else c for c in dna)
-    all_proteins = get_proteins(rna).union(get_proteins(get_reverse_complement_rna(dna)))
+    dna = parse_fasta(data, single_str=True)
+    rna = transcribe_dna(dna)
+    rna_rc = transcribe_dna(get_reverse_complement(dna))
+    all_proteins = get_proteins(rna).union(get_proteins(rna_rc))
     assert all_proteins == {"MLLGSFRLIPKETLIQVAGSSPCNLS", "M", "MGMTPRLGLESLLE", "MTPRLGLESLLE"}
 
     for prot in all_proteins:

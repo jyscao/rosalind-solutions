@@ -1,14 +1,8 @@
-def get_profile_mat(data):
-    from collections import Counter
+from utils import parse_fasta
 
-    segments, curr_seg = [], ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if curr_seg:
-                segments.append(curr_seg)
-            curr_seg = ""
-        else:
-            curr_seg += line
+
+def get_profile_mat(segments):
+    from collections import Counter
 
     col_counts = []
     for col_nucleotides in zip(*segments):
@@ -46,7 +40,7 @@ ATGCCATT
 ATGGCACT
     """
 
-    profile_mat = get_profile_mat(data)
+    profile_mat = get_profile_mat(parse_fasta(data))
     assert profile_mat == [(5,1,0,0,5,5,0,0),(0,0,1,4,2,0,6,1),(1,1,6,3,0,1,0,0),(1,5,0,0,0,1,1,6)]
 
     consensus_string = get_consensus_string(profile_mat)

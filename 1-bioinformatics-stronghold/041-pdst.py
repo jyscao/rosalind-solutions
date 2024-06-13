@@ -1,13 +1,4 @@
-def get_fasta_segs(data):
-    segments, seg_id, curr_seg = {}, None, ""
-    for line in data.strip().split("\n") + [">"]:
-        if line.startswith(">"):
-            if seg_id:
-                segments[seg_id] = curr_seg
-            seg_id, curr_seg = line[1:], ""
-        else:
-            curr_seg += line
-    return segments
+from utils import parse_fasta
 
 
 def calc_dist_mat(segs):
@@ -31,7 +22,8 @@ TTTCCATTTT
 GTTCCATTTA
     """
 
-    segments = list(get_fasta_segs(data).values())
+    segments = list(parse_fasta(data))
+
     D = calc_dist_mat(segments)
     assert D == [[0.00000,0.40000,0.10000,0.10000],[0.40000,0.00000,0.40000,0.30000],[0.10000,0.40000,0.00000,0.20000],[0.10000,0.30000,0.20000,0.00000]]
 
