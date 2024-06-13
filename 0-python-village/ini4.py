@@ -4,4 +4,8 @@ def get_sum_of_odds(a, b):
 
 if __name__ == "__main__":
     a, b = 100, 200
-    print(get_sum_of_odds(a, b))
+
+    res = get_sum_of_odds(a, b)
+    assert res == 7500
+
+    print(res)

@@ -14,10 +14,18 @@ Brave, brave, brave, brave Sir Robin
 He beat a very brave retreat
     """.strip().split("\n")
 
+    even_lines = get_even_lines(text)
+    assert even_lines == """
+Yes, brave Sir Robin turned about
+And gallantly he chickened out
+Bravely talking to his feet
+He beat a very brave retreat
+    """.strip().split("\n")
+
     # # change the input file location below to that on your own filesystem
     # filename = "/Users/jyscao/Downloads/rosalind_ini5.txt"
     # with open(filename) as f:
     #     text = [line.strip() for line in f.readlines()]
 
-    for line in get_even_lines(text):
+    for line in even_lines:
         print(line)

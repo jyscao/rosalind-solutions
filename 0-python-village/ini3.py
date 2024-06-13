@@ -5,4 +5,8 @@ def get_str_slice(s, a, b, c, d):
 if __name__ == "__main__":
     s = "HumptyDumptysatonawallHumptyDumptyhadagreatfallAlltheKingshorsesandalltheKingsmenCouldntputHumptyDumptyinhisplaceagain."
     a, b, c, d = 22, 27, 97, 102
-    print(get_str_slice(s, a, b, c, d))
+
+    sliced = get_str_slice(s, a, b, c, d)
+    assert sliced == "Humpty Dumpty"
+
+    print(sliced)

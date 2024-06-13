@@ -4,4 +4,8 @@ def calc_hyp(a, b):
 
 if __name__ == "__main__":
     a, b = 3, 5
-    print(calc_hyp(a, b))
+
+    hyp = calc_hyp(a, b)
+    assert hyp == 34
+
+    print(hyp)
