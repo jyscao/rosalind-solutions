@@ -2,7 +2,7 @@ def parse_newick_to_edge_map(newick):
     from collections import defaultdict
 
     assert newick[-1] == ";"
-    tree = parse_subtree(newick[:-1])
+    tree = parse_tree_expr(newick[:-1])
 
     edge_map = defaultdict(list)
     def _map_edges(tree, parent):
@@ -17,13 +17,16 @@ def parse_newick_to_edge_map(newick):
     return edge_map
 
 
-def parse_subtree(tree_expr):
+def parse_tree_expr(tree_expr):
     from uuid import uuid4
+    from string import ascii_letters
+
+    NAME_CHARS = ascii_letters + "_"
 
     # these cases necessarily indicate labeled leaf nodes
     if tree_expr == "":
         return {str(uuid4()): None}
-    elif all(c.isalpha() or c == "_" for c in tree_expr):
+    elif all(c in NAME_CHARS for c in tree_expr):
         return {tree_expr: None}
 
     assert tree_expr[0] == "("  # ensure subtree is an internal (since it's not a leaf)
@@ -33,18 +36,18 @@ def parse_subtree(tree_expr):
 
         if depth == 1 and c in "( " or depth == 0 and c == ")":
             continue            # skip the surrounding parens & spaces at the top-level
-        elif depth == 0 and (c.isalpha() or c == "_"):
-            node_name += c      # this must be the internal node's name/label
+        elif depth == 0 and c in NAME_CHARS:
+            node_name += c      # this must be the internal node's name/label at the end
         elif depth == 1 and c == ",":
-            st_expr += "|"     # these are the delimiters for the top-level subtrees
+            st_expr += "|"      # these are the delimiters for the top-level subtrees
         else:
             st_expr += c
 
     return {(node_name if node_name else str(uuid4())):
-            [parse_subtree(sub_expr) for sub_expr in st_expr.split("|")]}
+            [parse_tree_expr(sub_expr) for sub_expr in st_expr.split("|")]}
 
 
-def get_node_dists(edge_map, node_pair):
+def get_dist_for_node_pair(edge_map, node_pair):
     src, dst = node_pair
     stk = [(src, 0, None)]
     while stk:
@@ -71,7 +74,7 @@ dog cat
     dists = []
     for nwck, node_pair in tree_data:
         tree_edges = parse_newick_to_edge_map(nwck)
-        dists.append(get_node_dists(tree_edges, node_pair))
+        dists.append(get_dist_for_node_pair(tree_edges, node_pair))
     assert dists == [1, 2]
 
     print(" ".join(str(d) for d in dists))
