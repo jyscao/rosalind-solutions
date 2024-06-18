@@ -55,20 +55,26 @@ def parse_newick(newick, has_weights=False):
     from collections import defaultdict
 
     assert newick[-1] == ";"
-
     has_weights = ":" in newick
-    tree = _parse_tree_expr(newick[:-1], has_weights)
 
     edge_map = defaultdict(list)
-    def _map_edges(tree, parent):
-        name, children = tree.popitem()
+    def _map_edges(tree, parent, has_weights):
+        if has_weights:
+            (name, dist_p), children = tree.popitem()
+        else:
+            name, children = tree.popitem()
+            dist_p = None
+
         if parent:
-            edge_map[parent].append(name)
-            edge_map[name].append(parent)
+            edge_map[parent].append((name, dist_p) if has_weights else name)
+            edge_map[name].append((parent, dist_p) if has_weights else parent)
+
         if children:
             for subtree in children:
-                _map_edges(subtree, name)
-    _map_edges(tree, None)
+                _map_edges(subtree, name, has_weights)
+
+    tree = _parse_tree_expr(newick[:-1], has_weights)
+    _map_edges(tree, None, has_weights)
     return edge_map
 
 
