@@ -55,7 +55,9 @@ def parse_newick(newick, has_weights=False):
     from collections import defaultdict
 
     assert newick[-1] == ";"
-    tree = _parse_tree_expr(newick[:-1])
+
+    has_weights = ":" in newick
+    tree = _parse_tree_expr(newick[:-1], has_weights)
 
     edge_map = defaultdict(list)
     def _map_edges(tree, parent):
@@ -71,31 +73,52 @@ def parse_newick(newick, has_weights=False):
 
 
 # TODO: also parse by using an iterative stack
-def _parse_tree_expr(tree_expr):
-    from uuid import uuid4
-    from string import ascii_letters
+def _parse_tree_expr(tree_expr, has_weights):
+    # if the tree-expr does not encode an internal node, then it must be a leaf node
+    if not tree_expr.startswith("("):
+        name, weight = _get_node_name_and_maybe_weight(tree_expr, has_weights)
+        return {name: None} if weight is None else {(name, weight): None}
 
-    NAME_CHARS = ascii_letters + "_"
-
-    # these cases necessarily indicate labeled leaf nodes
-    if tree_expr == "":
-        return {str(uuid4()): None}
-    elif all(c in NAME_CHARS for c in tree_expr):
-        return {tree_expr: None}
+    from string import ascii_letters, digits
 
     assert tree_expr[0] == "("  # ensure subtree is an internal (since it's not a leaf)
-    node_name, st_expr, depth = "", "", 0
+    label_str, st_expr, depth = "", "", 0
     for c in tree_expr:
         depth += 1 if c == "(" else -1 if c == ")" else 0
 
         if depth == 1 and c in "( " or depth == 0 and c == ")":
             continue            # skip the surrounding parens & spaces at the top-level
-        elif depth == 0 and c in NAME_CHARS:
-            node_name += c      # this must be the internal node's name/label at the end
+        elif depth == 0 and c in f"{ascii_letters}{digits}_.:":
+            label_str += c      # this must be the internal node's label (name & weight)
         elif depth == 1 and c == ",":
             st_expr += "|"      # these are the delimiters for the top-level subtrees
         else:
             st_expr += c
 
-    return {(node_name if node_name else str(uuid4())):
-            [_parse_tree_expr(sub_expr) for sub_expr in st_expr.split("|")]}
+    name, weight = _get_node_name_and_maybe_weight(label_str, has_weights)
+    label = name if weight is None else (name, weight)
+    return {label: [_parse_tree_expr(sexp, has_weights) for sexp in st_expr.split("|")]}
+
+
+def _get_node_name_and_maybe_weight(label_str, has_weight):
+    if has_weight:
+        if ":" in label_str:
+            name_label, wstr = label_str.split(":", maxsplit=1)
+            assert wstr.replace(".", "", 1).isdigit()
+            return _get_node_name(name_label), float(wstr)
+        else:
+            return _get_node_name(label_str), 0.0
+    else:
+        return _get_node_name(label_str), None
+
+
+def _get_node_name(name_label):
+    from uuid import uuid4
+    from string import ascii_letters
+
+    if name_label == "":
+        return str(uuid4())
+    elif all(c in f"{ascii_letters}_" for c in name_label):
+        return name_label
+    else:
+        raise Exception("this should never be reached")
