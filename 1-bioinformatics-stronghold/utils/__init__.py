@@ -49,3 +49,53 @@ def get_reverse_complement(dna):
         "T": "A",
     }
     return "".join(complements[c] for c in dna[::-1])
+
+
+def parse_newick(newick, has_weights=False):
+    from collections import defaultdict
+
+    assert newick[-1] == ";"
+    tree = _parse_tree_expr(newick[:-1])
+
+    edge_map = defaultdict(list)
+    def _map_edges(tree, parent):
+        name, children = tree.popitem()
+        if parent:
+            edge_map[parent].append(name)
+            edge_map[name].append(parent)
+        if children:
+            for subtree in children:
+                _map_edges(subtree, name)
+    _map_edges(tree, None)
+    return edge_map
+
+
+# TODO: also parse by using an iterative stack
+def _parse_tree_expr(tree_expr):
+    from uuid import uuid4
+    from string import ascii_letters
+
+    NAME_CHARS = ascii_letters + "_"
+
+    # these cases necessarily indicate labeled leaf nodes
+    if tree_expr == "":
+        return {str(uuid4()): None}
+    elif all(c in NAME_CHARS for c in tree_expr):
+        return {tree_expr: None}
+
+    assert tree_expr[0] == "("  # ensure subtree is an internal (since it's not a leaf)
+    node_name, st_expr, depth = "", "", 0
+    for c in tree_expr:
+        depth += 1 if c == "(" else -1 if c == ")" else 0
+
+        if depth == 1 and c in "( " or depth == 0 and c == ")":
+            continue            # skip the surrounding parens & spaces at the top-level
+        elif depth == 0 and c in NAME_CHARS:
+            node_name += c      # this must be the internal node's name/label at the end
+        elif depth == 1 and c == ",":
+            st_expr += "|"      # these are the delimiters for the top-level subtrees
+        else:
+            st_expr += c
+
+    return {(node_name if node_name else str(uuid4())):
+            [_parse_tree_expr(sub_expr) for sub_expr in st_expr.split("|")]}
