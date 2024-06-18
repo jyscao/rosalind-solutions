@@ -2,8 +2,11 @@ def get_prob_at_least_1_recessive_allele(p_homo_rec):
     from math import sqrt
 
     p_rec = sqrt(p_homo_rec)
-    p_hetero = 2 * (1 - p_rec) * p_rec
-    return p_hetero + p_homo_rec
+    # p_hetero = 2 * (1 - p_rec) * p_rec
+    # return p_hetero + p_homo_rec
+
+    # see this comment for the simplification - https://rosalind.info/problems/afrq/solutions/#comment-2408
+    return 2 * p_rec - p_homo_rec
 
 
 if __name__ == "__main__":
