@@ -22,7 +22,7 @@ dog cat
 (dog,cat);
 dog cat
     """
-    tree_data = [[nwck, tuple(nodes.split())] for (nwck, nodes) in
+    tree_data = [[nwck.strip(), tuple(nodes.split())] for (nwck, nodes) in
         (sample.split("\n") for sample in data.strip().split("\n\n"))]
 
     dists = []
