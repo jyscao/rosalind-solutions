@@ -32,11 +32,12 @@ def get_noncrossing_pmch_count(rna):
         return calc_catalan_n(rc[rna[0]])
     
     b0, matchings = rna[0], 0
+    # try all valid pairing positions, i.e. indices which leave both
+    # substrings split by the valid bond b/w b0 & bi w/ even lengths
     for i in range(1, len(rna), 2):
-        if rna[i] != get_complement_base(b0):
-            continue
-        matchings += (get_noncrossing_pmch_count(rna[1:i]) *
-                      get_noncrossing_pmch_count(rna[i+1:]))
+        if rna[i] == get_complement_base(b0):
+            matchings += (get_noncrossing_pmch_count(rna[1:i]) *
+                          get_noncrossing_pmch_count(rna[i+1:]))
 
     return matchings % 1_000_000
 
