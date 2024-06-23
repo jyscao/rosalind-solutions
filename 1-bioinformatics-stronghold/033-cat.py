@@ -46,4 +46,6 @@ if __name__ == "__main__":
     rna = "AUAU"
 
     noncrossing_pmch_count = get_noncrossing_pmch_count(rna)
+    assert noncrossing_pmch_count == 2
+
     print(noncrossing_pmch_count)
