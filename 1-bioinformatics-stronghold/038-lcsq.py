@@ -2,7 +2,7 @@ from utils import parse_fasta
 
 
 # NOTE: review this Wikipedia page for algorithmic details - https://en.wikipedia.org/wiki/Longest_common_subsequence#Code_for_the_dynamic_programming_solution
-def get_longest_common_subseq(s, t):
+def get_longest_common_subseq_table(s, t):
     m, n = len(s), len(t)
 
     dp = [[0 for _ in range(n)] for _ in range(m)]
@@ -19,15 +19,22 @@ def get_longest_common_subseq(s, t):
             else:
                 dp[i][j] = dp[i-1][j-1] + 1 if x == y else max(dp[i-1][j], dp[i][j-1])
 
+    return dp
+
+
+def construct_longest_common_subseq(s, t):
+    m, n = len(s), len(t)
+    lcs_tbl = get_longest_common_subseq_table(s, t)
+
     def backtrack(i, j):
         if i == -1 or j == -1:
             return ""
 
         if s[i] == t[j]:
             return backtrack(i-1, j-1) + s[i]
-        elif dp[i-1][j] > dp[i][j-1]:
+        elif lcs_tbl[i-1][j] > lcs_tbl[i][j-1]:
             return backtrack(i-1, j)
-        elif dp[i-1][j] <= dp[i][j-1]:
+        elif lcs_tbl[i-1][j] <= lcs_tbl[i][j-1]:
             return backtrack(i, j-1)
         else:
             raise Exception("this should never be reached")
@@ -49,7 +56,7 @@ ACACTGTGA
 
     s, t = parse_fasta(data)
 
-    lcsq = get_longest_common_subseq(s, t)
+    lcsq = construct_longest_common_subseq(s, t)
     assert lcsq in {"AACTGG", "ACCTGG", "AACTTG", "ACCTTG"}
 
     print(lcsq)
