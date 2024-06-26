@@ -51,7 +51,7 @@ def get_reverse_complement(dna):
     return "".join(complements[c] for c in dna[::-1])
 
 
-def parse_newick(newick, has_weights=False):
+def parse_newick_to_edge_map(newick, has_weights=False):
     from collections import defaultdict
 
     assert newick[-1] == ";"

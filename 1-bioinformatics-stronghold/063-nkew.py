@@ -1,4 +1,4 @@
-from utils import parse_newick
+from utils import parse_newick_to_edge_map
 
 
 def get_dist_for_node_pair(edge_map, node_pair):
@@ -27,7 +27,7 @@ dog elephant
 
     dists = []
     for nwck, node_pair in tree_data:
-        tree_edges = parse_newick(nwck)
+        tree_edges = parse_newick_to_edge_map(nwck)
         dists.append(get_dist_for_node_pair(tree_edges, node_pair))
     assert dists == [75, 136]
 
