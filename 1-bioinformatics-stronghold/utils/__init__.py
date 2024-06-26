@@ -83,6 +83,33 @@ def parse_newick_to_edge_map(newick, has_weights=False):
     return edge_map
 
 
+def parse_newick_to_rooted_tree(newick):
+    from uuid import UUID
+
+    class TreeNode:
+        def __init__(self, key, children=None):
+            self.key = key
+            self.children = children
+
+        def __repr__(self):
+            try:
+                UUID(self.key)
+                label = f"{self.key[:8]}.."
+            except ValueError:
+                label = self.key
+            return (f"{label}" if not self.children else
+                    f"{{{label}: {[ch for ch in self.children]}}}")
+
+    def build_rooted_tree(tree):
+        label, children = tree.popitem()
+        return TreeNode(label,
+                        (None if not children else
+                         [build_rooted_tree(ch) for ch in children]))
+
+    assert newick[-1] == ";"
+    return build_rooted_tree(_parse_tree_expr(newick[:-1], False))
+
+
 # TODO: also parse by using an iterative stack
 def _parse_tree_expr(tree_expr, has_weights):
     # if the tree-expr does not encode an internal node, then it must be a leaf node
