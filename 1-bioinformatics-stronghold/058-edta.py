@@ -33,11 +33,14 @@ def align_edits(s, t, dist_mat):
         insertion    = dist_mat[i][j-1] if j > 0 else math.inf
         dist1        = min(deletion, insertion, substitution)
 
-        if deletion == dist1 and deletion < dist0:      # deletion works and is best
+        # NOTE: deletions & insertions are given precedence over
+        # substitutions to maximize matching basepairs; producing
+        # (PRETTY--, PR-TTEIN) instead of (PRET_TY, PRTTEIN)
+        if deletion < dist0 and deletion == dist1:      # deletion works and is best
             s_ += s[i-1]
             t_ += "-"
             i -= 1
-        elif insertion == dist1 and insertion < dist0:  # insertion works and is best
+        elif insertion < dist0 and insertion == dist1:  # insertion works and is best
             s_ += "-"
             t_ += t[j-1]
             j -= 1
