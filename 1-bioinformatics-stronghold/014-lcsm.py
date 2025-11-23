@@ -2,6 +2,7 @@ from utils import parse_fasta
 
 
 def get_longest_common_motif(segs_len_sorted):
+    # TODO: solve using DP and/or better string matching algorithm (e.g. KMP, Rabin-Karp, Z-function)
     s0, N = segs_len_sorted[0], len(segs_len_sorted)
     for slen in range(len(s0), 0, -1):
         for i in range(0, len(s0) - slen + 1):

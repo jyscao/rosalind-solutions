@@ -24,3 +24,13 @@ if __name__ == "__main__":
     print(len(permutations))
     for perm in permutations:
         print(" ".join(str(x) for x in perm))
+
+
+# TODO: also learn to generate using:
+#       * Steinhaus–Johnson–Trotter algorithm (https://en.wikipedia.org/wiki/Steinhaus%E2%80%93Johnson%E2%80%93Trotter_algorithm)
+#       * Heap's algorithm (https://en.wikipedia.org/wiki/Heap%27s_algorithm)
+
+# TODO: review older faster iterative solution from 2018, which was
+#       an implementation of the algorithm described here - https://en.wikipedia.org/wiki/Permutation#Generation_in_lexicographic_order
+
+# TODO/NOTE: review this 1-liner solution - https://rosalind.info/problems/perm/solutions/#comment-321

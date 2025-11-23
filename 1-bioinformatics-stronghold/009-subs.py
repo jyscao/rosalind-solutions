@@ -1,4 +1,5 @@
 def get_ss_locs(s, t):
+    # TODO: solve using better string matching algorithm (e.g. KMP, Rabin-Karp, Z-function)
     ss_locs = []
     for i in range(len(s)):
         if s[i:].startswith(t):

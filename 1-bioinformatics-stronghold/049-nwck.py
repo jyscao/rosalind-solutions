@@ -32,3 +32,6 @@ dog cat
     assert dists == [1, 2]
 
     print(" ".join(str(d) for d in dists))
+
+
+# TODO: also solve by counting the imbalance in the parentheses

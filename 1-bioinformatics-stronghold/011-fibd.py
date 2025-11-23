@@ -1,4 +1,5 @@
 def get_num_rabbits(n, m):
+    # TODO: solve using a cleaner DP approach, s.t. it takes up less memory (O(1) if possible)
     nr_by_months = [1] + [0] * (m - 1)          # list holding counts of rabbits by their age
     for _ in range(1, n):
         nr_newborns  = sum(nr_by_months[1:])    # all rabbits >1mo can reproduce

@@ -19,6 +19,7 @@ def get_at_least_N_heteros_at_gen_k(k, N):
     for n in range(N, T + 1):
         prob += get_p_exactly_n_heteros_of_T(T, n)
     return prob
+    # return sum(get_p_exactly_n_heteros_of_T(T, n) for n in range(N, T + 1))
 
 
 if __name__ == "__main__":
@@ -28,3 +29,13 @@ if __name__ == "__main__":
     assert abs(prob - 0.684) < 0.001
 
     print(prob)
+
+
+# TODO: review & understand official explanation/solution (https://rosalind.info/problems/lia/explanation/),
+#       and solve using their higher-level mathematical idea of using a CDF
+# TODO: plot the results for samples of k, as a function of a varying N; then blog
+
+# TODO: as a follow-up, try and find the probability of at least N individuals of
+#       any arbitrary genotype (not necessarily AaBb both heterozygotes); here we
+#       cannot assume the probability of producing offspring of the given genotype
+#       to be constant (unlike 1/4 for AaBb) for all possible mating pairs

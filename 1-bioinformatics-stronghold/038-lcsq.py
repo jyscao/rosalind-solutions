@@ -26,6 +26,17 @@ def construct_longest_common_subseq(s, t):
     m, n = len(s), len(t)
     lcs_tbl = get_longest_common_subseq_table(s, t)
 
+    # # TODO: check out the recursion-less LCS reading code from Rosetta Code - https://rosettacode.org/wiki/Longest_common_subsequence#Python
+    # lcsq, j = "", n-1
+    # for i in range(1, m):
+    #     if dp[i][j] != dp[i-1][j]:
+    #         lcsq += s[i-1]
+    #     if i == m - 1:
+    #         lcsq += s[i]
+    #
+    # print(lcsq)
+    # return lcsq
+
     def backtrack(i, j):
         if i == -1 or j == -1:
             return ""

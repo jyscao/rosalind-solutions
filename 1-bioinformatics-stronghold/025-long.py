@@ -85,3 +85,11 @@ GCCGGAATAC
 
     assert superstring == "ATTAGACCTGCCGGAATAC"
     print(superstring)
+
+
+# TODO: study this solution which uses the reverse-complement - https://rosalind.info/problems/long/solutions/#comment-324
+# TODO: possibly solve using better string matching algorithm (e.g. KMP, Rabin-Karp, Z-function)
+
+
+
+# TODO: solve similar LC problem - https://leetcode.com/problems/find-the-shortest-superstring/description/
